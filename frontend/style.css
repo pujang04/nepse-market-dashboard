@@ -158,3 +158,27 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+#stock-search {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 14px;
+    margin: 8px 0 18px;
+
+    background-color: #0B1120;
+    color: #F8FAFC;
+
+    border: 1px solid #263449;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+#stock-search:focus {
+    border-color: #3B82F6;
+}
+
+#stock-search::placeholder {
+    color: #94A3B8;
+}

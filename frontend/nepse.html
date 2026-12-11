@@ -59,6 +59,19 @@
 
     <section class="stock-section">
         <h2>Market Watch</h2>
+         <input
+        type="text"
+        id="stock-search"
+        placeholder="Search by company or symbol..."/>
+
+<select id="stock-sort">
+    <option value="default">Default order</option>
+    <option value="price-high">Price: High to Low</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="change-high">Top Gainers</option>
+    <option value="change-low">Top Losers</option>
+</select>
+
         <div id="stock-list"></div>
     </section>
 </main>

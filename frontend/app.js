@@ -26,23 +26,92 @@ const stocks = [
     }
 ];
 
+// Select HTML elements
 const stockList = document.getElementById("stock-list");
+const searchInput = document.getElementById("stock-search");
+const sortSelect = document.getElementById("stock-sort");
 
-stocks.forEach(stock => {
-    const movementClass =
-        stock.change >= 0 ? "positive" : "negative";
 
-    const row = document.createElement("div");
-    row.className = "stock-row";
+// 1. Search stocks
+function searchStocks(searchTerm) {
+    const query = searchTerm.trim().toLowerCase();
 
-    row.innerHTML = `
-        <strong>${stock.symbol}</strong>
-        <span>${stock.company}</span>
-        <span>Rs. ${stock.price.toFixed(2)}</span>
-        <span class="${movementClass}">
-            ${stock.change > 0 ? "+" : ""}${stock.change}%
-        </span>
-    `;
+    return stocks.filter(stock =>
+        stock.symbol.toLowerCase().includes(query) ||
+        stock.company.toLowerCase().includes(query)
+    );
+}
 
-    stockList.appendChild(row);
-});
+
+// 2. Sort stocks
+function sortStocks(stockData, sortOption) {
+    const sortedStocks = [...stockData];
+
+    switch (sortOption) {
+        case "price-high":
+            return sortedStocks.sort((a, b) => b.price - a.price);
+
+        case "price-low":
+            return sortedStocks.sort((a, b) => a.price - b.price);
+
+        case "change-high":
+            return sortedStocks.sort((a, b) => b.change - a.change);
+
+        case "change-low":
+            return sortedStocks.sort((a, b) => a.change - b.change);
+
+        default:
+            return sortedStocks;
+    }
+}
+
+
+// 3. Render stocks on the dashboard
+function renderStocks(stockData) {
+    stockList.innerHTML = "";
+
+    stockData.forEach(stock => {
+        const movementClass =
+            stock.change >= 0 ? "positive" : "negative";
+
+        const row = document.createElement("div");
+        row.className = "stock-row";
+
+        row.innerHTML = `
+            <strong>${stock.symbol}</strong>
+            <span>${stock.company}</span>
+            <span>Rs. ${stock.price.toFixed(2)}</span>
+            <span class="${movementClass}">
+                ${stock.change > 0 ? "+" : ""}${stock.change}%
+            </span>
+        `;
+
+        stockList.appendChild(row);
+    });
+}
+
+
+// 4. Connect search, sorting and rendering
+function updateStockDisplay() {
+    const searchTerm = searchInput.value;
+    const sortOption = sortSelect.value;
+
+    const filteredStocks = searchStocks(searchTerm);
+
+    const sortedStocks = sortStocks(
+        filteredStocks,
+        sortOption
+    );
+
+    renderStocks(sortedStocks);
+}
+
+
+// 5. Listen for user interactions
+searchInput.addEventListener("input", updateStockDisplay);
+
+sortSelect.addEventListener("change", updateStockDisplay);
+
+
+// 6. Display stocks when the page loads
+updateStockDisplay();
