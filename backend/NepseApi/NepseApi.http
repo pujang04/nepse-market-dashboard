@@ -1,0 +1,11 @@
+@NepseApi_HostAddress = http://localhost:5236
+
+GET {{NepseApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{NepseApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
