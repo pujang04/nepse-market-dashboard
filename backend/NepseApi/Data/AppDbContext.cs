@@ -8,12 +8,21 @@ public class AppDbContext : DbContext
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
     public DbSet<Stock> Stocks => Set<Stock>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<WatchlistItem> WatchlistItems => Set<WatchlistItem>();
+    public DbSet<Holding> Holdings => Set<Holding>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
         mb.Entity<Stock>().Property(s => s.Price).HasPrecision(12, 2);
         mb.Entity<Stock>().Property(s => s.Change).HasPrecision(6, 2);
         mb.Entity<Stock>().HasIndex(s => s.Symbol).IsUnique();
+        mb.Entity<User>().HasIndex(u => u.Email).IsUnique();
+                mb.Entity<WatchlistItem>().HasIndex(w => new { w.UserId, w.Symbol }).IsUnique();
+        mb.Entity<WatchlistItem>().HasOne<User>().WithMany().HasForeignKey(w => w.UserId).OnDelete(DeleteBehavior.Cascade);
+        mb.Entity<Holding>().Property(h => h.BuyPrice).HasPrecision(12, 2);
+        mb.Entity<Holding>().HasIndex(h => new { h.UserId, h.Symbol }).IsUnique();
+        mb.Entity<Holding>().HasOne<User>().WithMany().HasForeignKey(h => h.UserId).OnDelete(DeleteBehavior.Cascade);
 
         // Demo data, not live NEPSE prices
         mb.Entity<Stock>().HasData(
